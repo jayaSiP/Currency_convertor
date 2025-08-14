@@ -1,0 +1,117 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #d4edda, #a8e6cf); /* Gradient Soft Green */
+    margin: 0;
+    padding: 0;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.container {
+    width: 350px;
+    margin: 100px auto;
+    padding: 25px;
+    background: white;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    transform: scale(0.9);
+    animation: popUp 0.5s ease-out forwards;
+}
+
+/* Input fields and button with interactive effects */
+input, select, button {
+    width: 95%;
+    margin: 10px 0;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Input focus effect */
+input:focus, select:focus {
+    border-color: #28a745;
+    box-shadow: 0px 0px 8px rgba(40, 167, 69, 0.5);
+    outline: none;
+    transform: scale(1.02);
+}
+
+/* Convert button styling */
+button {
+    background: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    font-weight: bold;
+}
+
+/* Hover effect for convert button */
+button:hover {
+    background: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0px 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+/* Click effect for button */
+button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/* Animated loading spinner */
+#spinner {
+    display: none;
+    width: 30px;
+    height: 30px;
+    border: 4px solid #28a745;
+    border-top: 4px solid transparent;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+/* Converted amount with animation */
+#result {
+    font-size: 18px;
+    font-weight: bold;
+    color: #155724;
+    margin-top: 15px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+/* Show result smoothly */
+#result.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
